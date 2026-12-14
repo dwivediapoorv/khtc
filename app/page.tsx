@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { CallButton, ghost, link, note, Rows, Section } from "@/components/ui";
-import { DOCTORS, MAP, SPECIALITIES } from "@/lib/site";
+import DoctorCards from "@/components/DoctorCards";
+import { CallButton, ghost, link, note, Section } from "@/components/ui";
+import { MAP, SPECIALITIES } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -27,10 +28,8 @@ export default function Home() {
         </div>
       </Section>
       <Section wash>
-        <h2>Our doctors</h2>
-        <Rows items={[...DOCTORS]} />
+        <DoctorCards />
         <p className={note}>Consultation timings change. Call the hospital before you visit.</p>
-        <p className={note}><Link className={link} href="/doctors">See all doctors</Link></p>
       </Section>
       <Section>
         <h2>At the hospital</h2>

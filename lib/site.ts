@@ -33,3 +33,7 @@ export const DOCTORS = [
   ["Dr. Manish Mittal", "Cardiology. MBBS, DNB (Internal Medicine), DNB (Cardiology)"],
   ["Dr. Himanshu Aggarwal", "Rheumatology. MBBS, MD (Medicine), DNB (Rheumatology)"],
 ] as const;
+
+// Add a photo by putting the file in public/doctors/ and listing it here,
+// e.g. "Dr. K K Mittal": "/doctors/kk-mittal.jpg". Without one, initials show.
+export const DOCTOR_PHOTOS: Record<string, string> = {};
