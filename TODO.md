@@ -17,7 +17,8 @@
 - [ ] Appointments: booking hours; online booking or WhatsApp number if wanted
 - [ ] Emergency: confirm whether it runs 24x7; ambulance number
 - [ ] Contact: email, other phone numbers, exact map pin
-- [ ] Logo and brand colours
+- [x] Logo and brand colours
+- [ ] Original vector logo file (SVG, AI or PDF)
 
 ## Before launch
 - [ ] Get the hospital's written approval

@@ -1,4 +1,4 @@
-:root{--ink:#14213d;--board:#17457a;--red:#c8102e;--sign:#ffc845;--wash:#eef3f8;--white:#fff}
+:root{--ink:#06154a;--board:#0460b1;--red:#c8102e;--sign:#ffc845;--wash:#eef3f8;--white:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:400 1.0625rem/1.65 Mukta,system-ui,sans-serif;color:var(--ink);background:var(--white)}
 h1,h2,h3,.brand{font-family:'Anek Latin',Mukta,sans-serif;line-height:1.12}
@@ -52,3 +52,5 @@ nav a{display:block;padding:11px 0 11px 12px;border:0;border-left:4px solid tran
 footer{margin-top:0}
 }
 @media(max-width:420px){.hero .actions>*{flex:1 1 100%;text-align:center}}
+.brand img{display:block;width:260px;max-width:100%;height:auto}
+@media(max-width:860px){.brand img{width:215px}}
