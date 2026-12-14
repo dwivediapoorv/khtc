@@ -20,7 +20,7 @@
 - [x] Logo and brand colours
 - [ ] Original vector logo file (SVG, AI or PDF)
 
-- [ ] Dr. Nitin Kaushik: speciality, qualifications, OPD timings
+- [ ] Dr. Nitin Kaushik: OPD timings; confirm the MD subject
 
 ## Before launch
 - [ ] Get the hospital's written approval
