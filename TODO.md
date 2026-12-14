@@ -22,5 +22,6 @@
 
 ## Before launch
 - [ ] Get the hospital's written approval
-- [ ] Remove the draft banner and the `noindex` tag
+- [x] Remove the draft banner
+- [ ] Remove the `noindex` setting in `app/layout.tsx`
 - [ ] Set up domain and hosting

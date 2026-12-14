@@ -21,9 +21,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-10 focus:bg-white focus:p-2">Skip to content</a>
-        <div className="bg-sign px-4 py-1.5 text-center text-[0.8rem] leading-snug nav:text-sm">
-          Draft website, awaiting hospital approval. Please confirm details by phone.
-        </div>
         <Header />
         <main id="main">{children}</main>
         <Footer />
