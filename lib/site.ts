@@ -29,7 +29,7 @@ export const SPECIALITIES = [
 
 export const DOCTORS = [
   ["Dr. K K Mittal", "Orthopaedics. MBBS, MS (Orthopaedics)"],
-  ["Dr. Nitin Kaushik", "Orthopaedics. MBBS, MD"],
+  ["Dr. Nitin Kaushik", "Orthopaedics. MBBS, MS (Orthopaedics)"],
   ["Dr. Manish Mittal", "Cardiology. MBBS, DNB (Internal Medicine), DNB (Cardiology)"],
   ["Dr. Himanshu Aggarwal", "Rheumatology. MBBS, MD (Medicine), DNB (Rheumatology)"],
 ] as const;
