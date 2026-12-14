@@ -20,6 +20,8 @@
 - [x] Logo and brand colours
 - [ ] Original vector logo file (SVG, AI or PDF)
 
+- [ ] Dr. Nitin Kaushik: speciality, qualifications, OPD timings
+
 ## Before launch
 - [ ] Get the hospital's written approval
 - [x] Remove the draft banner
