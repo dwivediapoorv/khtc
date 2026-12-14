@@ -37,3 +37,18 @@ footer{background:var(--ink);color:#fff;padding:40px 0;margin-top:24px}
 footer a{color:#fff}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
 @media(max-width:760px){.hero,.rows li{grid-template-columns:1fr}.hero{gap:32px}section{padding:40px 0}}
+.menu,.dock{display:none}
+@media(max-width:860px){
+.draft{font-size:.8rem;line-height:1.4}
+.bar{flex-wrap:nowrap;padding-top:10px}
+.brand{font-size:1.15rem;min-width:0}
+.bar .call{display:none}
+.menu:not([hidden]){display:block;flex:none;font:700 1rem Mukta,system-ui,sans-serif;color:var(--board);background:#fff;border:2px solid var(--board);border-radius:4px;padding:8px 16px;cursor:pointer}
+nav{display:block}
+nav.closed{display:none}
+nav a{display:block;padding:11px 0 11px 12px;border:0;border-left:4px solid transparent}
+.dock{display:block;position:sticky;bottom:0;background:#fff;border-top:2px solid var(--board);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.dock .call{display:block;text-align:center}
+footer{margin-top:0}
+}
+@media(max-width:420px){.hero .actions>*{flex:1 1 100%;text-align:center}}
