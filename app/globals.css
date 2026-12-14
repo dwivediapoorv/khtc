@@ -1,0 +1,23 @@
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+
+@theme {
+  --color-ink: #06154a;
+  --color-board: #0460b1;
+  --color-alert: #c8102e;
+  --color-sign: #ffc845;
+  --color-wash: #eef3f8;
+  --font-sans: Mukta, system-ui, sans-serif;
+  --font-display: "Anek Latin", Mukta, sans-serif;
+  --breakpoint-nav: 861px;
+}
+
+@layer base {
+  body { @apply text-[1.0625rem] leading-[1.65] text-ink; }
+  h1, h2, h3 { @apply font-display leading-tight; }
+  h1 { @apply text-[clamp(2.2rem,6vw,3.8rem)] font-extrabold text-balance; }
+  h2 { @apply mb-4 text-[clamp(1.6rem,3.5vw,2.2rem)] font-bold; }
+  h3 { @apply text-xl font-bold; }
+  :focus-visible { @apply outline-3 outline-offset-2 outline-sign; }
+}
