@@ -24,7 +24,7 @@ export default function Home() {
       </Section>
       <Section>
         <h2>At the hospital</h2>
-        <p>Pathology lab, X-ray and pharmacy. <Link className={link} href="/facilities">See facilities</Link></p>
+        <p>Operation theatre, pathology lab, X-ray and pharmacy. <Link className={link} href="/facilities">See facilities</Link></p>
       </Section>
     </>
   );

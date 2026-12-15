@@ -13,7 +13,7 @@
 - [ ] About: history, founder, mission, registration and accreditations
 - [ ] Specialities: confirm departments and procedures (listings also mention cardiothoracic and plastic surgery, left out until confirmed)
 - [ ] Doctors: confirm names, qualifications, who still consults; add OPD days, timings, fees, photos
-- [ ] Facilities: confirm bed count, lab, X-ray, pharmacy; ICU, OT, ambulance
+- [ ] Facilities: confirm bed count, lab, X-ray, pharmacy; ICU, ambulance
 - [ ] Appointments: booking hours; online booking or WhatsApp number if wanted
 - [ ] Emergency: confirm whether it runs 24x7; ambulance number
 - [ ] Contact: email, other phone numbers, exact map pin
