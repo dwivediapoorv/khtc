@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { FaFacebook } from "react-icons/fa";
 import { ADDRESS, FACEBOOK, MAINTENANCE, MAP, NAME, PHONE, TEL } from "@/lib/site";
@@ -7,7 +8,9 @@ export default function Footer() {
     <footer className="bg-ink py-10 text-white nav:mt-6">
       <div className="mx-auto grid max-w-[1080px] grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-6 px-5 [&_a]:underline">
         <div>
-          <h3>{NAME}</h3>
+          <Link href="/" className="mb-3 inline-block rounded-md bg-white p-2">
+            <Image src="/logo.png" width={840} height={219} alt={NAME} className="h-auto w-[200px]" />
+          </Link>
           <p>{ADDRESS}</p>
         </div>
         <div>
