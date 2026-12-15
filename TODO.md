@@ -4,7 +4,7 @@
 - [ ] Health packages: packages, tests included, prices
 - [ ] Insurance and TPA: accepted insurers, cashless process, government schemes
 - [ ] Patient information: admission, discharge, visiting hours, billing
-- [ ] Gallery: photos of the building, wards and equipment (with consent)
+- [ ] Gallery: more photos (building, wards, equipment); operation theatre added
 - [ ] Careers: openings and how to apply
 - [ ] Privacy policy: approved text
 

@@ -7,7 +7,7 @@ export const FACEBOOK = "https://www.facebook.com/people/Krishna-Hospital-Trauma
 
 export const NAV = [
   ["/", "Home"], ["/about", "About"], ["/specialities", "Specialities"], ["/doctors", "Doctors"],
-  ["/facilities", "Facilities"], ["/appointments", "Appointments"], ["/emergency", "Emergency"], ["/contact", "Contact"],
+  ["/facilities", "Facilities"], ["/gallery", "Gallery"], ["/appointments", "Appointments"], ["/emergency", "Emergency"], ["/contact", "Contact"],
 ] as const;
 
 // Pages still waiting for content from the hospital.
@@ -15,7 +15,6 @@ export const MAINTENANCE: Record<string, string> = {
   "health-packages": "Health packages",
   insurance: "Insurance and TPA",
   "patient-information": "Patient information",
-  gallery: "Gallery",
   careers: "Careers",
   privacy: "Privacy policy",
 };
