@@ -28,6 +28,10 @@ export default function Footer() {
           ))}
         </div>
       </div>
+      <p className="mx-auto mt-8 max-w-[1080px] border-t border-white/25 px-5 pt-5 text-sm">
+        Website built and managed by{" "}
+        <a href="https://rareinput.com" target="_blank" rel="noopener" className="font-semibold underline">Rare Input</a>
+      </p>
     </footer>
   );
 }
