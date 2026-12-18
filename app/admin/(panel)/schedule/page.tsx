@@ -1,22 +1,14 @@
 import { addSchedule, addTimeOff, deleteSchedule, deleteTimeOff, saveSettings, setDoctorActive } from "@/app/admin/actions";
 import { requireAdmin } from "@/lib/admin";
 import { WEEKDAY_NAMES, dateLabel, timeLabel, todayIST } from "@/lib/booking/time";
-import { getSettings } from "@/lib/booking/data";
-import { adminDb } from "@/lib/supabase/admin";
+import { store } from "@/lib/booking/store";
 
-type Doc = { id: string; name: string; speciality: string; active: boolean;
-  schedules: { id: string; weekday: number; start_time: string; end_time: string }[];
-  time_off: { id: string; off_date: string; note: string | null }[] };
 const btn = "rounded border-2 border-board/40 px-2.5 py-1 text-sm font-semibold hover:border-board";
 const field = "rounded border-2 border-board/30 bg-white px-2 py-1.5";
 
 export default async function Page() {
   await requireAdmin();
-  const [settings, { data }] = await Promise.all([
-    getSettings(),
-    adminDb().from("doctors").select("id,name,speciality,active,schedules(id,weekday,start_time,end_time),time_off(id,off_date,note)").order("sort"),
-  ]);
-  const doctors = (data ?? []) as Doc[];
+  const [settings, doctors] = await Promise.all([store.settings(), store.doctors()]);
   const today = todayIST();
 
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { bookAppointment, type BookState } from "@/app/appointments/actions";
 
 type Doctor = { id: string; name: string; speciality: string; weekdays: number[] };
@@ -19,6 +19,8 @@ export default function BookingForm({ doctors, days, phone }: { doctors: Doctor[
   const [time, setTime] = useState("");
   const [slots, setSlots] = useState<Slot[] | null>(null);
   const [reload, setReload] = useState(0);
+  const [hideError, setHideError] = useState(false);
+  const alertRef = useRef<HTMLParagraphElement>(null);
   const [state, action, pending] = useActionState<BookState, FormData>(bookAppointment, {});
   const doctor = doctors.find((d) => d.id === doctorId);
   const v = state.values ?? {};
@@ -38,17 +40,23 @@ export default function BookingForm({ doctors, days, phone }: { doctors: Doctor[
   // If the chosen time was taken while the form was open, refresh the list.
   useEffect(() => {
     if (state.error?.includes("pick another")) setReload((n) => n + 1);
+    if (state.error) setTimeout(() => alertRef.current?.scrollIntoView({ block: "center", behavior: "smooth" }), 80);
   }, [state]);
 
+  // The message stays until the patient changes the doctor, day or time, or submits again.
+  const error = state.error && !hideError ? (
+    <p ref={alertRef} role="alert" className="rounded border-2 border-alert bg-alert/5 p-3 font-semibold text-alert">{state.error}</p>
+  ) : null;
+
   return (
-    <form action={action} className="grid max-w-[640px] gap-8">
+    <form action={action} onSubmit={() => setHideError(false)} className="grid max-w-[640px] gap-8">
       <fieldset>
         <legend className={legend}>Choose a doctor</legend>
         <div className="grid gap-3 sm:grid-cols-2">
           {doctors.map((d) => (
             <label key={d.id}>
               <input type="radio" name="pick" className="peer sr-only" checked={d.id === doctorId}
-                onChange={() => { setDoctorId(d.id); if (date && !d.weekdays.includes(days.find((x) => x.date === date)!.weekday)) setDate(""); }} />
+                onChange={() => { setHideError(true); setDoctorId(d.id); if (date && !d.weekdays.includes(days.find((x) => x.date === date)!.weekday)) setDate(""); }} />
               <span className="block cursor-pointer rounded-xl border-2 border-board/30 bg-white p-4 peer-checked:border-board peer-checked:bg-board/10 peer-focus-visible:outline-3 peer-focus-visible:outline-sign">
                 <span className="block font-display text-lg font-bold">{d.name}</span>
                 <span className="text-board">{d.speciality}</span>
@@ -63,7 +71,7 @@ export default function BookingForm({ doctors, days, phone }: { doctors: Doctor[
         <div className="flex flex-wrap gap-2">
           {days.map((d) => (
             <button key={d.date} type="button" aria-pressed={d.date === date} disabled={!doctor || !doctor.weekdays.includes(d.weekday)}
-              onClick={() => setDate(d.date)} className={`${chip} ${d.date === date ? picked : idle}`}>{d.label}</button>
+              onClick={() => { setHideError(true); setDate(d.date); }} className={`${chip} ${d.date === date ? picked : idle}`}>{d.label}</button>
           ))}
         </div>
       </fieldset>
@@ -77,12 +85,14 @@ export default function BookingForm({ doctors, days, phone }: { doctors: Doctor[
           </div>
           <div className="flex flex-wrap gap-2">
             {slots?.map((s) => (
-              <button key={s.time} type="button" aria-pressed={s.time === time} onClick={() => setTime(s.time)}
+              <button key={s.time} type="button" aria-pressed={s.time === time} onClick={() => { setHideError(true); setTime(s.time); }}
                 className={`${chip} ${s.time === time ? picked : idle}`}>{s.label}</button>
             ))}
           </div>
         </fieldset>
       )}
+
+      {!time && error}
 
       {time && (
         <fieldset className="grid gap-4">
@@ -101,7 +111,7 @@ export default function BookingForm({ doctors, days, phone }: { doctors: Doctor[
             <input type="checkbox" name="consent" required className="mt-1.5 size-5 shrink-0" />
             <span>I agree that the hospital may store these details to manage this appointment and contact me about it.</span>
           </label>
-          {state.error && <p role="alert" className="rounded border-2 border-alert bg-alert/5 p-3 font-semibold text-alert">{state.error}</p>}
+          {error}
           <button disabled={pending} className="rounded bg-alert px-5 py-3 text-lg font-bold text-white disabled:opacity-60">
             {pending ? "Booking…" : "Book appointment"}
           </button>

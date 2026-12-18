@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { signOut } from "@/app/admin/actions";
 import { requireAdmin } from "@/lib/admin";
+import { isDemo } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -12,10 +13,14 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <strong className="font-display text-xl">Bookings</strong>
         <Link href="/admin" className="underline">Appointments</Link>
         <Link href="/admin/schedule" className="underline">Doctors and schedules</Link>
-        <form action={signOut} className="ml-auto flex items-center gap-3">
-          <span className="text-sm">{email}</span>
-          <button className="rounded border-2 border-board px-3 py-1.5 font-semibold text-board">Sign out</button>
-        </form>
+        {isDemo() ? (
+          <span className="ml-auto rounded bg-sign px-2 py-1 text-sm font-semibold">Demo mode: no login, sample data</span>
+        ) : (
+          <form action={signOut} className="ml-auto flex items-center gap-3">
+            <span className="text-sm">{email}</span>
+            <button className="rounded border-2 border-board px-3 py-1.5 font-semibold text-board">Sign out</button>
+          </form>
+        )}
       </div>
       {children}
     </div>

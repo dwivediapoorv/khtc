@@ -1,6 +1,6 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { signIn } from "@/app/admin/actions";
-import { bookingEnabled } from "@/lib/supabase/admin";
+import { bookingEnabled, isDemo } from "@/lib/supabase/admin";
 
 export const metadata = { title: "Staff sign in" };
 export const dynamic = "force-dynamic";
@@ -9,6 +9,7 @@ const input = "mt-1 w-full rounded border-2 border-board/30 px-3 py-2.5 focus:bo
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   if (!bookingEnabled()) notFound();
+  if (isDemo()) redirect("/admin");
   const { error } = await searchParams;
   return (
     <div className="mx-auto max-w-[420px] px-5 py-16">

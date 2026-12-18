@@ -4,7 +4,8 @@ import { randomInt } from "node:crypto";
 import { redirect } from "next/navigation";
 import { getSlots } from "@/lib/booking/data";
 import { isDate, isTime, slotInstant } from "@/lib/booking/time";
-import { adminDb, bookingEnabled } from "@/lib/supabase/admin";
+import { store } from "@/lib/booking/store";
+import { bookingEnabled } from "@/lib/supabase/admin";
 import { PHONE } from "@/lib/site";
 
 export type BookState = { error?: string; values?: Record<string, string> };
@@ -34,20 +35,17 @@ export async function bookAppointment(_: BookState, form: FormData): Promise<Boo
     // Only slots the server itself would offer can be booked, so a forged time is rejected.
     if (!(await getSlots(doctorId, date)).some((s) => s.time === time)) return fail("That time is no longer available. Please pick another.");
 
-    const db = adminDb();
-    const { count } = await db.from("appointments").select("id", { count: "exact", head: true })
-      .eq("phone", phone).eq("status", "booked").gte("slot_start", new Date().toISOString());
-    if ((count ?? 0) >= MAX_ACTIVE_PER_PHONE) return fail(`This number already has ${MAX_ACTIVE_PER_PHONE} upcoming appointments. Please call ${PHONE} to book more.`);
+    if ((await store.upcomingCountForPhone(phone, new Date().toISOString())) >= MAX_ACTIVE_PER_PHONE)
+      return fail(`This number already has ${MAX_ACTIVE_PER_PHONE} upcoming appointments. Please call ${PHONE} to book more.`);
 
     for (let attempt = 0; attempt < 3; attempt++) {
       const ref = makeRef();
-      const { error } = await db.from("appointments").insert({
+      const result = await store.insert({
         ref, doctor_id: doctorId, slot_start: slotInstant(date, time).toISOString(),
         patient_name: values.name, phone, email: values.email || null, reason: values.reason || null,
       });
-      if (!error) redirect(`/appointments/confirmed?ref=${ref}`);
-      if (error.code !== "23505") throw error;
-      if (error.message.includes("appointments_one_per_slot")) return fail("Someone just booked that time. Please pick another.");
+      if (result === "ok") redirect(`/appointments/confirmed?ref=${ref}`);
+      if (result === "slot_taken") return fail("Someone just booked that time. Please pick another.");
       // otherwise the reference code collided: try a new one
     }
     throw new Error("could not create a reference");

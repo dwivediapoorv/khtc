@@ -1,9 +1,10 @@
 import BookingForm from "@/components/BookingForm";
 import { CallButton, note, Section } from "@/components/ui";
-import { getBookableDoctors, getSettings } from "@/lib/booking/data";
+import { getBookableDoctors } from "@/lib/booking/data";
+import { store } from "@/lib/booking/store";
 import { addDays, dateLabel, todayIST, weekdayOf } from "@/lib/booking/time";
 import { PHONE } from "@/lib/site";
-import { bookingEnabled } from "@/lib/supabase/admin";
+import { bookingEnabled, isDemo } from "@/lib/supabase/admin";
 
 export const metadata = { title: "Appointments" };
 export const dynamic = "force-dynamic";
@@ -21,7 +22,7 @@ export default async function Page() {
   let content = <ByPhone />;
   if (bookingEnabled()) {
     try {
-      const [settings, doctors] = await Promise.all([getSettings(), getBookableDoctors()]);
+      const [settings, doctors] = await Promise.all([store.settings(), getBookableDoctors()]);
       const today = todayIST();
       const days = Array.from({ length: settings.days_ahead }, (_, i) => addDays(today, i))
         .map((date) => ({ date, weekday: weekdayOf(date), label: dateLabel(date) }));
@@ -38,6 +39,7 @@ export default async function Page() {
   }
   return (
     <Section>
+      {isDemo() && <p role="note" className="mb-6 rounded border-2 border-sign bg-sign/30 p-3 font-semibold">Demo mode: sample doctors and hours. Bookings here are not real and are cleared when the server restarts.</p>}
       <h1>Book an appointment</h1>
       {content}
     </Section>

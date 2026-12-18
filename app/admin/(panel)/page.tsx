@@ -2,9 +2,8 @@ import Link from "next/link";
 import { setStatus } from "@/app/admin/actions";
 import { requireAdmin } from "@/lib/admin";
 import { addDays, dateLabel, isDate, slotInstant, todayIST, formatInstant } from "@/lib/booking/time";
-import { adminDb } from "@/lib/supabase/admin";
+import { store } from "@/lib/booking/store";
 
-type Row = { id: string; ref: string; slot_start: string; patient_name: string; phone: string; email: string | null; reason: string | null; status: string; doctors: { name: string } | { name: string }[] | null };
 const LABEL: Record<string, string> = { booked: "Booked", completed: "Seen", cancelled: "Cancelled", no_show: "Did not come" };
 const btn = "rounded border-2 border-board/40 px-2.5 py-1 text-sm font-semibold hover:border-board";
 
@@ -12,11 +11,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
   await requireAdmin();
   const sp = await searchParams;
   const date = isDate(sp.date) ? sp.date : todayIST();
-  const { data, error } = await adminDb().from("appointments")
-    .select("id,ref,slot_start,patient_name,phone,email,reason,status,doctors(name)")
-    .gte("slot_start", slotInstant(date, "00:00").toISOString()).lt("slot_start", slotInstant(addDays(date, 1), "00:00").toISOString())
-    .order("slot_start");
-  const rows = (data ?? []) as Row[];
+  let rows: Awaited<ReturnType<typeof store.between>> = [];
+  let error = false;
+  try {
+    rows = await store.between(slotInstant(date, "00:00").toISOString(), slotInstant(addDays(date, 1), "00:00").toISOString());
+  } catch {
+    error = true;
+  }
   const live = rows.filter((r) => r.status !== "cancelled").length;
 
   return (
@@ -32,12 +33,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
       {!error && rows.length === 0 && <p>No bookings on this day.</p>}
       <ul className="grid gap-3">
         {rows.map((r) => {
-          const doc = Array.isArray(r.doctors) ? r.doctors[0] : r.doctors;
           return (
             <li key={r.id} className={`grid gap-2 rounded-xl border-2 p-4 md:grid-cols-[110px_1fr_auto] ${r.status === "cancelled" ? "border-board/15 opacity-60" : "border-board/30"}`}>
               <div className="font-display text-xl font-bold">{formatInstant(r.slot_start).time}</div>
               <div>
-                <div className="font-semibold">{r.patient_name} <span className="font-normal">with {doc?.name}</span></div>
+                <div className="font-semibold">{r.patient_name} <span className="font-normal">with {r.doctor_name}</span></div>
                 <div><a className="text-board underline" href={`tel:+91${r.phone}`}>{r.phone}</a>{r.email && <> · {r.email}</>}</div>
                 {r.reason && <div className="text-sm">Reason: {r.reason}</div>}
                 <div className="text-sm">{LABEL[r.status]} · Ref {r.ref}</div>
