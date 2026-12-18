@@ -8,10 +8,14 @@ type State = { settings: Settings; doctors: Doctor[]; appts: Row[] };
 const g = globalThis as unknown as { __khtcDemo?: State };
 
 function seed(): State {
-  const doc = (name: string, speciality: string, active: boolean, hours: [number, string, string][]): Doctor => ({
-    id: randomUUID(), name, speciality, active, time_off: [],
-    schedules: hours.map(([weekday, start_time, end_time]) => ({ id: randomUUID(), weekday, start_time, end_time })),
-  });
+  // Fixed ids: on Vercel each server instance seeds its own copy, so ids must match across instances.
+  const fixed = (kind: number, n: number) => `00000000-0000-4000-8000-${String(kind).padStart(4, "0")}${String(n).padStart(8, "0")}`;
+  let di = 0;
+  const doc = (name: string, speciality: string, active: boolean, hours: [number, string, string][]): Doctor => {
+    const n = ++di;
+    return { id: fixed(1, n), name, speciality, active, time_off: [],
+      schedules: hours.map(([weekday, start_time, end_time], i) => ({ id: fixed(2, n * 10 + i), weekday, start_time, end_time })) };
+  };
   return {
     settings: { slot_minutes: 15, days_ahead: 14 }, appts: [],
     doctors: [
