@@ -3,6 +3,7 @@ import DoctorCards from "@/components/DoctorCards";
 import SpecialityCards from "@/components/SpecialityCards";
 import { CallButton, ghost, link, note, Section } from "@/components/ui";
 import { MAP } from "@/lib/site";
+import { bookingEnabled } from "@/lib/supabase/admin";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
         <p className="mt-[18px] mb-[26px] max-w-[34ch] text-xl">A 30-bed hospital near the Old Bus Stand, Ghaziabad.</p>
         <div className="flex flex-col gap-3 min-[421px]:flex-row min-[421px]:flex-wrap">
           <CallButton />
+          {bookingEnabled() && <Link className={ghost} href="/appointments">Book appointment</Link>}
           <a className={ghost} href={MAP}>Get directions</a>
         </div>
       </Section>

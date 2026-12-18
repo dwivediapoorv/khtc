@@ -14,7 +14,9 @@
 - [ ] Specialities: confirm departments and procedures (listings also mention cardiothoracic and plastic surgery, left out until confirmed)
 - [ ] Doctors: confirm names, qualifications, who still consults; add OPD days, timings, fees, photos
 - [ ] Facilities: confirm bed count, lab, X-ray, pharmacy; ICU, ambulance
-- [ ] Appointments: booking hours; online booking or WhatsApp number if wanted
+- [ ] Appointments: online booking is built; finish setup in `BOOKING_SETUP.md`, then staff enter each doctor's OPD hours in /admin
+- [ ] Appointments: decide who calls patients to confirm, and the change/cancel policy (the site says to call)
+- [ ] Privacy policy must be approved before real bookings (the form collects name, phone, email and a short reason)
 - [ ] Emergency: confirm whether it runs 24x7; ambulance number
 - [ ] Contact: email, other phone numbers, exact map pin
 - [x] Logo and brand colours
